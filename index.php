@@ -83,7 +83,7 @@ $games = $statement->fetchAll();
             <?php foreach ($games as $game) { ?>
 
             <div class="highlight-box">
-                <img src="<?=$game['image']?>" alt="game-picture">
+                <img src="<?=$game['image']?>" onerror="this.src='assets/img/Placeholder.png'">
 
                 <h3><?=$game['name']?></h3>
 
