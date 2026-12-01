@@ -8,7 +8,7 @@
     --tertiare-transparant: #ebdff58f;
 
     --accent: #a26cff;
-    --accent-hover: #b58aff;
+    --accent-hover: #8d61da;
 
     --text: #ffffff;
     --text-dark: #000000;
@@ -35,9 +35,10 @@
     font-family: var(--font-body);
 }
 
-h1{ 
-    
-    font-family: var(--font-heading); }
+h1, h2 { 
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading);
+}
 
 body {
     background-color: var(--tertiare);
@@ -695,8 +696,8 @@ form button:hover {
 }
 
 .page-title {
-    font-size: var(--size-xl);
-    margin: 0 0 50px;
+    font-size: 40px;
+    margin: 20px 30px 50px;
 }
 
 .game-container {
@@ -737,18 +738,41 @@ form button:hover {
     gap: 30px;
 }
 
-.games-additional {
-  background-color: var(--accent);
-  border: none;
-  color: var(--text);
-  padding: 20px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  margin: 4px 4px;
-  cursor: pointer;
-  border-radius: var(--radius);
+.create-button {
+    background-color: var(--accent);
+    border: none;
+    color: var(--text);
+    padding: 20px;
+    text-align: center;
+    font-size: 16px;
+    margin: 4px 4px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: var(--box-shadow);
+    transition: 0.4s ease;
+}
+
+.create-button:hover {
+    background-color: var(--accent-hover);
+}
+
+.games-page {
+    background-color: var(--accent);
+    border: none;
+    color: var(--text);
+    padding: 10px;
+    text-align: center;
+    font-size: 16px;
+    margin: 4px 4px;
+    text-decoration: none;
+    border-radius: var(--radius);
+    display: inline-block;
+}
+
+.games-page:hover {
+    background-color: var(--accent);
 }
 
 .button-styling {
