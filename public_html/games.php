@@ -22,6 +22,8 @@
     $platform = $_GET['platform'] ?? '';
     $genre = $_GET['genre'] ?? '';
     $status = $_GET['status'] ?? '';
+    $rating_min = $_GET['rating_min'] ?? '';
+    $rating_max = $_GET['rating_max'] ?? '';
 
     $params = [];
 
@@ -54,6 +56,13 @@
     $params[':status'] = $status;
     }
 
+    if(!empty($rating_min) && !empty($rating_max)) {
+    $query .= " AND rating BETWEEN :rating_min AND :rating_max";
+    $params[':rating_min'] = $rating_min;
+    $params[':rating_max'] = $rating_max;
+
+    }
+
 
     // prepare
     $statement = $conn->prepare($query);
@@ -79,7 +88,8 @@
             <select name="platform" id="platform" onchange="this.form.submit()">
                 <option value="">Kies een platform</option>
                 <option value="PC" <?php if($platform ==='PC') {echo'selected';}?>>PC</option>
-                <option value="Playstation" <?php if($platform ==='Playstation') {echo'selected';}?>>PlayStation</option>
+                <option value="Playstation" <?php if($platform ==='Playstation') {echo'selected';}?>>PlayStation
+                </option>
                 <option value="Xbox" <?php if($platform ==='Xbox') {echo'selected';}?>>Xbox</option>
                 <option value="Switch" <?php if($platform ==='Switch') {echo'selected';}?>>Nintendo Switch</option>
             </select>
@@ -108,93 +118,74 @@
                 <option value="Wishlist" <?php if($status === 'Wishlist') {echo'selected';} ?>>Wishlist</option>
                 <option value="In bezit" <?php if($status === 'In bezit') {echo'selected';} ?>>In bezit</option>
                 <option value="Speelt nu" <?php if($status === 'Speelt nu') {echo'selected';} ?>>Speelt nu</option>
-                <option value="Uitgespeeld" <?php if($status === 'Uitgespeeld') {echo'selected';} ?>>Uitgespeeld</option>
+                <option value="Uitgespeeld" <?php if($status === 'Uitgespeeld') {echo'selected';} ?>>Uitgespeeld
+                </option>
             </select>
         </div>
 
-    <div class="form-group">
-    <label> Beoordeling </label>
-        <details id="rating-dropdown">
-            <summary> Beoordeling</summary>
+        <div class="form-group">
+            <label> Beoordeling </label>
+            <details id="rating-dropdown">
+                <summary> Beoordeling</summary>
 
-            <div class="form-group">
+                <div class="form-group">
 
-                <label>Min beoordeling</label>
+                    <label>Min beoordeling</label>
 
-                <div class="rating">
-                    <input type="radio" id="min-star5" name="rating_min" value="5">
-                    <label for="min-star5">★</label>
+                    <div class="rating">
+                        <input type="radio" id="min-star5" name="rating_min" value="5" >
+                        <label for="min-star5">★</label>
 
-                    <input type="radio" id="min-star4" name="rating_min" value="4">
-                    <label for="min-star4">★</label>
+                        <input type="radio" id="min-star4" name="rating_min" value="4" >
+                        <label for="min-star4">★</label>
 
-                    <input type="radio" id="min-star3" name="rating_min" value="3">
-                    <label for="min-star3">★</label>
+                        <input type="radio" id="min-star3" name="rating_min" value="3" >
+                        <label for="min-star3">★</label>
 
-                    <input type="radio" id="min-star2" name="rating_min" value="2">
-                    <label for="min-star2">★</label>
+                        <input type="radio" id="min-star2" name="rating_min" value="2" >
+                        <label for="min-star2">★</label>
 
-                    <input type="radio" id="min-star1" name="rating_min" value="1">
-                    <label for="min-star1">★</label>
+                        <input type="radio" id="min-star1" name="rating_min" value="1" >
+                        <label for="min-star1">★</label>
+                    </div>
+
+                    <label>Max beoordeling</label>
+
+                    <div class="rating">
+                        <input type="radio" id="max-star5" name="rating_max" value="5" >
+                        <label for="max-star5">★</label>
+
+                        <input type="radio" id="max-star4" name="rating_max" value="4" >
+                        <label for="max-star4">★</label>
+
+                        <input type="radio" id="max-star3" name="rating_max" value="3" >
+                        <label for="max-star3">★</label>
+
+                        <input type="radio" id="max-star2" name="rating_max" value="2" >
+                        <label for="max-star2">★</label>
+
+                        <input type="radio" id="max-star1" name="rating_max" value="1" >
+                        <label for="max-star1">★</label>
+                    </div>
+
+                    <input type="submit">Toepassen </input>
+
                 </div>
+            </details>
 
-                <label>Max beoordeling</label>
-
-                <div class="rating">
-                    <input type="radio" id="max-star5" name="rating_max" value="5">
-                    <label for="max-star5">★</label>
-
-                    <input type="radio" id="max-star4" name="rating_max" value="4">
-                    <label for="max-star4">★</label>
-
-                    <input type="radio" id="max-star3" name="rating_max" value="3">
-                    <label for="max-star3">★</label>
-
-                    <input type="radio" id="max-star2" name="rating_max" value="2">
-                    <label for="max-star2">★</label>
-
-                    <input type="radio" id="max-star1" name="rating_max" value="1">
-                    <label for="max-star1">★</label>
-                </div>
-
-            </div>
-        </details>
-
-</div>
+        </div>
 
     </form>
 
+
     <?php
-
-//   if(isset($_GET['toegevoegd'])) {
-//         echo '<h2 class="confirmation">Game toegevoegd</h2>';
-//     }
-
-//     // verbinding
-//     require_once '../config/conn.php';
-    
-//     // query
-//     $query = "SELECT * FROM games ";
-
-
-//     // prepare
-//     $statement = $conn->prepare($query);
-
-//     // execute
-//     $statement->execute([]);
-
-
-//     //fetch all
-//     $games = $statement->fetchAll();
-
-
 
 if (count($games) > 0) {
 
     foreach ($games as $game) { ?>
 
     <div class='game-container'>
-        <img class="game-image" src="<?= $game['image']?>">
+        <img class="game-image" src="<?= $game['image'] ?>" onerror="this.src='../assets/img/Placeholder.png'">
 
         <div class="game-content">
             <div class='game-box'>

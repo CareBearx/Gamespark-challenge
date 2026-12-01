@@ -121,7 +121,7 @@ if ($action == 'create') {
     $query = '
     
     INSERT INTO games 
-    (name, image, platform, genre, release_year, status, note, recommended_by, rating) 
+    (name, image, platform, genre,  , status, note, recommended_by, rating) 
 
     VALUES 
     (:name, :image, :platform, :genre, :release_year, :status, :note, :recommended_by, :rating)

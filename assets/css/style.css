@@ -35,6 +35,8 @@
     font-family: var(--font-body);
 }
 
+
+
 body {
     background-color: var(--tertiare);
 }
@@ -260,7 +262,7 @@ header img {
 }
 
 .highlight-section {
-    padding: 50px 5%;
+    padding: 50px 90px;
     min-height: 350px;
 
     display: flex;
