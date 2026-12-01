@@ -17,7 +17,7 @@
 
     --box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 
-    --font-heading: "Cantarell", sans-serif;
+    --font-heading: "Coustard", Regular;
     --font-body: "Cantarell", sans-serif;
 
     --size-xs: 12px;
@@ -34,6 +34,10 @@
     box-sizing: border-box;
     font-family: var(--font-body);
 }
+
+h1{ 
+    
+    font-family: var(--font-heading); }
 
 body {
     background-color: var(--tertiare);
@@ -58,6 +62,12 @@ header ul {
     align-items: center;
     color: var(--text);
     font-size: var(--size-xs);
+}
+
+.header-title {
+    letter-spacing: 3px;
+    transform:scaleY(1.1);
+    font-weight: 500;
 }
 
 .nav-link {
@@ -122,7 +132,7 @@ header img {
 
 .hero-text h1 {
     font-size: var(--size-hero);
-    font-weight: 700;
+    font-weight: 400;
     color: var(--text);
     letter-spacing: 3px;
     margin-bottom: 16px;
@@ -236,7 +246,7 @@ header img {
     box-shadow: var(--box-shadow);
 
     font-size: var(--size-m);
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .list-style:hover {
@@ -725,6 +735,20 @@ form button:hover {
     padding-bottom: 20px;
     margin-bottom: 20px;
     gap: 30px;
+}
+
+.games-additional {
+  background-color: var(--accent);
+  border: none;
+  color: var(--text);
+  padding: 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 4px;
+  cursor: pointer;
+  border-radius: var(--radius);
 }
 
 .button-styling {

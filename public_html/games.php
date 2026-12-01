@@ -69,7 +69,7 @@
 
     <div class="games-title-row">
         <h2 class="page-title"> GAMES </h2>
-        <a href="game-create.php">+ Game toevoegen</a>
+        <a class="games-additional" href="game-create.php">+ Game toevoegen</a>
     </div>
 
     <form method="GET" class="filter-form">
@@ -166,35 +166,13 @@
 
     <?php
 
-//   if(isset($_GET['toegevoegd'])) {
-//         echo '<h2 class="confirmation">Game toegevoegd</h2>';
-//     }
-
-//     // verbinding
-//     require_once '../config/conn.php';
-    
-//     // query
-//     $query = "SELECT * FROM games ";
-
-
-//     // prepare
-//     $statement = $conn->prepare($query);
-
-//     // execute
-//     $statement->execute([]);
-
-
-//     //fetch all
-//     $games = $statement->fetchAll();
-
-
 
 if (count($games) > 0) {
 
     foreach ($games as $game) { ?>
 
     <div class='game-container'>
-        <img class="game-image" src="<?= $game['image']?>">
+        <img class="game-image" src="<?= $game['image']?>" >
 
         <div class="game-content">
             <div class='game-box'>

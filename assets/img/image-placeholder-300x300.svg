@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Afbeelding placeholder">
+  <title>Afbeelding placeholder</title>
+  <!-- Achtergrond -->
+  <rect width="300" height="300" fill="#E5E7EB"/>
+  <!-- Rand -->
+  <rect x="1" y="1" width="298" height="298" fill="none" stroke="#D1D5DB" stroke-width="2"/>
+
+  <!-- Afbeeldingsicoon -->
+  <g transform="translate(110 80)">
+    <rect x="0" y="0" width="80" height="60" rx="6" fill="none" stroke="#9CA3AF" stroke-width="4"/>
+    <circle cx="56" cy="19" r="7" fill="#9CA3AF"/>
+    <path d="M6 54 L29 28 L46 46 L56 36 L74 54 Z" fill="#9CA3AF"/>
+  </g>
+
+  <!-- Tekst -->
+  <text x="150" y="180" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="600" fill="#6B7280">Afbeelding</text>
+  <text x="150" y="204" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#9CA3AF">300 × 300</text>
+</svg>
