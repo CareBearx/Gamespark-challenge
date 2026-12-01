@@ -22,7 +22,7 @@
                 <span> Create game </span>
     </div>
 
-    <form action="../controllers/gameController.php" method="POST">
+    <form class="create-form" action="../controllers/gameController.php" method="POST">
         <input type="hidden" name="action" value="create">
 
         <h1>Nieuwe game toevoegen</h1>

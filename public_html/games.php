@@ -17,33 +17,175 @@
     <?php require_once '../assets/includes/header.php'; ?>
 
 
-    <div class="games-title-row">
-        <h2 class="page-title"> GAMES </h2>
-        <a href="game-create.php">+ Game toevoegen</a>
-    </div>
-
     <?php
 
-  if(isset($_GET['toegevoegd'])) {
-        echo '<h2 class="confirmation">Game toegevoegd</h2>';
-    }
+    $platform = $_GET['platform'] ?? '';
+    $genre = $_GET['genre'] ?? '';
+    $status = $_GET['status'] ?? '';
 
-    // verbinding
+    $params = [];
+
+        // verbinding
     require_once '../config/conn.php';
     
     // query
-    $query = "SELECT * FROM games ";
+    $query = "SELECT * FROM games WHERE 1=1";
+
+
+    if(!empty($platform)) {
+
+    $query .= " AND platform = :platform";
+    $params[':platform'] = $platform;
+
+    }
+
+    
+    if(!empty($genre)) {
+
+    $query .= " AND genre = :genre";
+    $params[':genre'] = $genre;
+    }
+
+
+    
+    if(!empty($status)) {
+
+    $query .= " AND status = :status";
+    $params[':status'] = $status;
+    }
 
 
     // prepare
     $statement = $conn->prepare($query);
 
     // execute
-    $statement->execute([]);
+    $statement->execute($params);
 
-
+    
     //fetch all
     $games = $statement->fetchAll();
+
+?>
+
+    <div class="games-title-row">
+        <h2 class="page-title"> GAMES </h2>
+        <a href="game-create.php">+ Game toevoegen</a>
+    </div>
+
+    <form method="GET" class="filter-form">
+        <div class="form-group">
+            <label for="platform">Platform</label>
+
+            <select name="platform" id="platform" onchange="this.form.submit()">
+                <option value="">Kies een platform</option>
+                <option value="PC" <?php if($platform ==='PC') {echo'selected';}?>>PC</option>
+                <option value="Playstation" <?php if($platform ==='Playstation') {echo'selected';}?>>PlayStation</option>
+                <option value="Xbox" <?php if($platform ==='Xbox') {echo'selected';}?>>Xbox</option>
+                <option value="Switch" <?php if($platform ==='Switch') {echo'selected';}?>>Nintendo Switch</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="genre">Genre</label>
+
+            <select name="genre" id="genre" onchange="this.form.submit()">
+                <option value="">Kies een genre</option>
+                <option value="Action" <?php if($genre === 'Action') {echo'selected';} ?>>Action</option>
+                <option value="Adventure" <?php if($genre === 'Adventure') {echo'selected';} ?>>Adventure</option>
+                <option value="RPG" <?php if($genre === 'RPG') {echo'selected';} ?>>RPG</option>
+                <option value="Shooter" <?php if($genre === 'Shooter') {echo'selected';} ?>>Shooter</option>
+                <option value="Horror" <?php if($genre === 'Horror') {echo'selected';} ?>>Horror</option>
+                <option value="Racing" <?php if($genre === 'Racing') {echo'selected';} ?>>Racing</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status</label>
+
+            <select name="status" id="status" onchange="this.form.submit()">
+                <option value="">Kies een status</option>
+                <option value="Wishlist" <?php if($status === 'Wishlist') {echo'selected';} ?>>Wishlist</option>
+                <option value="In bezit" <?php if($status === 'In bezit') {echo'selected';} ?>>In bezit</option>
+                <option value="Speelt nu" <?php if($status === 'Speelt nu') {echo'selected';} ?>>Speelt nu</option>
+                <option value="Uitgespeeld" <?php if($status === 'Uitgespeeld') {echo'selected';} ?>>Uitgespeeld</option>
+            </select>
+        </div>
+
+    <div class="form-group">
+    <label> Beoordeling </label>
+        <details id="rating-dropdown">
+            <summary> Beoordeling</summary>
+
+            <div class="form-group">
+
+                <label>Min beoordeling</label>
+
+                <div class="rating">
+                    <input type="radio" id="min-star5" name="rating_min" value="5">
+                    <label for="min-star5">★</label>
+
+                    <input type="radio" id="min-star4" name="rating_min" value="4">
+                    <label for="min-star4">★</label>
+
+                    <input type="radio" id="min-star3" name="rating_min" value="3">
+                    <label for="min-star3">★</label>
+
+                    <input type="radio" id="min-star2" name="rating_min" value="2">
+                    <label for="min-star2">★</label>
+
+                    <input type="radio" id="min-star1" name="rating_min" value="1">
+                    <label for="min-star1">★</label>
+                </div>
+
+                <label>Max beoordeling</label>
+
+                <div class="rating">
+                    <input type="radio" id="max-star5" name="rating_max" value="5">
+                    <label for="max-star5">★</label>
+
+                    <input type="radio" id="max-star4" name="rating_max" value="4">
+                    <label for="max-star4">★</label>
+
+                    <input type="radio" id="max-star3" name="rating_max" value="3">
+                    <label for="max-star3">★</label>
+
+                    <input type="radio" id="max-star2" name="rating_max" value="2">
+                    <label for="max-star2">★</label>
+
+                    <input type="radio" id="max-star1" name="rating_max" value="1">
+                    <label for="max-star1">★</label>
+                </div>
+
+            </div>
+        </details>
+
+</div>
+
+    </form>
+
+    <?php
+
+//   if(isset($_GET['toegevoegd'])) {
+//         echo '<h2 class="confirmation">Game toegevoegd</h2>';
+//     }
+
+//     // verbinding
+//     require_once '../config/conn.php';
+    
+//     // query
+//     $query = "SELECT * FROM games ";
+
+
+//     // prepare
+//     $statement = $conn->prepare($query);
+
+//     // execute
+//     $statement->execute([]);
+
+
+//     //fetch all
+//     $games = $statement->fetchAll();
 
 
 
@@ -78,7 +220,8 @@ if (count($games) > 0) {
             <div class='game-box'>
                 <div>
                     <h3><?= $game['status']?></h3>
-                    <h3><?php if(!empty($game['recommended_by'])) { echo "Aangeraden door: " . $game['recommended_by']; }?></h3>
+                    <h3><?php if(!empty($game['recommended_by'])) { echo "Aangeraden door: " . $game['recommended_by']; }?>
+                    </h3>
                 </div>
 
                 <div>
