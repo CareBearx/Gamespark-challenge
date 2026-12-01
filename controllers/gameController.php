@@ -121,7 +121,7 @@ if ($action == 'create') {
     $query = '
     
     INSERT INTO games 
-    (name, image, platform, genre,  , status, note, recommended_by, rating) 
+    (name, image, platform, genre, release_year, status, note, recommended_by, rating) 
 
     VALUES 
     (:name, :image, :platform, :genre, :release_year, :status, :note, :recommended_by, :rating)
@@ -129,11 +129,18 @@ if ($action == 'create') {
     
     ';
 
+   
+
 
     // prepare
     $statement = $conn->prepare($query);
-
-
+    echo '<pre>';
+    var_dump($statement);
+    echo '</pre>';
+        echo '<pre>';
+    var_dump($name, $image, $platform, $genre, $releaseyear, $status, $note, $recommended, $rating);
+    echo '</pre>';
+ 
     // execute
     $statement->execute([
 
