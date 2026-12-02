@@ -44,7 +44,6 @@
     $params[':platform'] = $platform;
 
     }
-
     
     if(!empty($genre)) {
 
@@ -52,8 +51,6 @@
     $params[':genre'] = $genre;
     }
 
-
-    
     if(!empty($status)) {
 
     $query .= " AND status = :status";
