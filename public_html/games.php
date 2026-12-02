@@ -169,7 +169,7 @@
                         <label for="max-star1">★</label>
                     </div>
 
-                    <input type="submit">Toepassen </input>
+                    <input type="submit" value="toepassen">
 
                 </div>
             </details>

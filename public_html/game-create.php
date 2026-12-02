@@ -47,7 +47,7 @@
             <div class="form-group">
                 <label for="platform">Platform</label>
                 <select id="platform" name="platform" required>
-                    <option value="">Kies een platform</option>
+                    <option value="" disabled>Kies een platform</option>
                     <option value="PC">PC</option>
                     <option value="Playstation">PlayStation</option>
                     <option value="Xbox">Xbox</option>
@@ -58,7 +58,7 @@
             <div class="form-group">
                 <label for="genre">Genre</label>
                 <select id="genre" name="genre" required>
-                    <option value="">Kies een genre</option>
+                    <option value="" disabled>Kies een genre</option>
                     <option value="Action">Action</option>
                     <option value="Adventure">Adventure</option>
                     <option value="RPG">RPG</option>
@@ -78,7 +78,7 @@
             <div class="form-group">
                 <label for="status">Status</label>
                 <select id="status" name="status" required>
-                    <option value="">Kies een status</option>
+                    <option value="" disabled>Kies een status</option>
                     <option value="Wishlist">Wishlist</option>
                     <option value="In bezit">In bezit</option>
                     <option value="Speelt nu">Speelt nu</option>

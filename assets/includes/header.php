@@ -19,6 +19,13 @@ $page = basename($_SERVER['PHP_SELF']);
                     <a class="nav-link <?php if($page === 'login.php') {echo 'active';} ?>" href="/public_html/login.php">Inloggen</a>
                 </li>
             </ul>
+
+
+             <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
         </nav>
     </header>
 
