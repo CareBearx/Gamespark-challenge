@@ -18,22 +18,22 @@ if ($action == 'create') {
     require_once '../config/conn.php';
 
 // Formulier gegevens ophalen en in variabelen zetten
-    $name = trim($_POST['name'] ?? '');
+    $name = strtolower(trim($_POST['name'] ?? ''));
     $image = trim($_POST['image'] ?? '');
     
 
-    $platform = $_POST['platform'];
+    $platform = $_POST['platform'] ?? '';
 
     $allowed_platform = [
         'PC',
         'Playstation',
         'Xbox',
-        'Nintendo Switch'
+        'Nintendo switch'
     ];
 
 
 
-    $genre = $_POST['genre'];
+    $genre = $_POST['genre'] ?? '';
 
     $allowed_genre = [
         'Action',
@@ -44,10 +44,10 @@ if ($action == 'create') {
         'Racing'
     ];
 
-    $releaseYear = $_POST['release_year'];
+    $releaseYear = $_POST['release_year'] ?? '';
 
 
-    $status = $_POST['status'];
+    $status = $_POST['status'] ?? '';
 
     $allowed_status = [
         'Wishlist',
@@ -71,77 +71,82 @@ if ($action == 'create') {
         '5'
     ];
 
+// dubbele game voorkomen
+$query = 'SELECT * FROM games WHERE name = :name AND release_year = :release_year';
+
+$statement = $conn->prepare($query);
+
+$statement->execute([
+
+    ':release_year' => $releaseYear,
+    ':name' => $name
+]);
+
+$dubbleGames = $statement->fetchall();
+
 
 // Valideren 
-
+    session_start();
 
     $errors = [];
+    if($dubbleGames) {
+    $errors['duplicate'] = '* Deze game met dit releasejaar bestaat al';
+}
+
+    if (empty($name)) {
+    $errors['name'] = '*Game naam is verplicht';
+}
 
     if (!filter_var($image, FILTER_VALIDATE_URL, true)) {
 
-        $errors[] = 'Gebruik een geldige afbeelding URL';
+        $errors['image'] = '*Gebruik een geldige afbeelding URL';
     }
 
     if (!in_array($platform, $allowed_platform, true)) {
-        $errors[] = 'Kies een geldige platform';
+        $errors['platform'] = '*Kies een geldige platform';
     }
 
-    if(!is_numeric($_POST['release_year']) || $_POST['release_year'] >= 2030 || $_POST['release_year'] <= 1980) {
-        $errors[] = 'Kies een geldig jaartal';
+    if(empty($releaseYear) || !is_numeric($_POST['release_year']) || $_POST['release_year'] >= 2030 || $_POST['release_year'] <= 1980) {
+        $errors['release_year'] = '*Kies een geldig jaartal';
     } 
 
     if(!in_array($rating, $allowed_ratings, true)) {
-        $errors[] = 'Kies een geldige rating';
+        $errors['rating'] = '*Kies een geldige rating';
     }
 
     if(!in_array($genre, $allowed_genre, true)) {
-        $errors[] = 'Kies een geldige genre';
+        $errors['genre'] = '*Kies een geldige genre';
     }
 
       if(!in_array($status, $allowed_status, true)) {
-        $errors[] = 'Kies een geldige status';
+        $errors['status'] = '*Kies een geldige status';
+    }
+
+    if(strlen($note) > 280) {
+        $errors['note'] = '*De notitie mag maximaal 280 tekens bevatten';
     }
 
 
-    if ($errors !== []) {
+    if (!empty($errors)) {
+    $_SESSION['errors'] = $errors;
+    $_SESSION['old'] = $_POST;
 
-        echo'<h1> Controleer het formulier </h1><ul>';
-        
-        foreach($errors as $error) {
-            echo'<li>' . $error . '</li>';
-        }
+    header('Location: ../public_html/game-create.php');
+    exit;
 
-        echo'</ul>';
-        exit;
     }
 
 
-
-    // query 
     $query = '
-    
     INSERT INTO games 
     (name, image, platform, genre, release_year, status, note, recommended_by, rating) 
 
     VALUES 
     (:name, :image, :platform, :genre, :release_year, :status, :note, :recommended_by, :rating)
-    
-    
     ';
 
-   
-
-
-    // prepare
     $statement = $conn->prepare($query);
-    echo '<pre>';
-    var_dump($statement);
-    echo '</pre>';
-        echo '<pre>';
-    var_dump($name, $image, $platform, $genre, $releaseyear, $status, $note, $recommended, $rating);
-    echo '</pre>';
- 
-    // execute
+
     $statement->execute([
 
     ':name' => $name,
@@ -156,10 +161,7 @@ if ($action == 'create') {
 
     ]);
 
-
-    // redirect
-
-    header('location: ../public_html/games.php?toegevoegd=true');
+    header('location: ../public_html/games.php?toegevoegd');
     exit;
     
 }

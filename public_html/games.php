@@ -13,12 +13,15 @@
     <link rel="icon" href="../assets/img/favicon.png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&family=Orelega+One&family=Patua+One&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&family=Orelega+One&family=Patua+One&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
     <?php require_once '../assets/includes/header.php'; ?>
+
 
 
     <?php
@@ -62,7 +65,16 @@
     $params[':rating_min'] = $rating_min;
     $params[':rating_max'] = $rating_max;
 
+    } elseif (!empty($rating_min)) {
+    $query .= " AND rating >= :rating_min";
+    $params[':rating_min'] = $rating_min;
+
+    } elseif (!empty($rating_max)) {
+    $query .= " AND rating <= :rating_max";
+    $params[':rating_max'] = $rating_max;
+
     }
+
 
 
     // prepare
@@ -81,6 +93,12 @@
         <h2 class="page-title"> GAMES </h2>
         <a class="create-button" href="game-create.php">+ Game toevoegen</a>
     </div>
+
+    <?php 
+    if (isset($_GET['toegevoegd'])) {
+
+        echo '<p class="confirmation">De game is succesvol toegevoegd!</p>';
+    } ?>
 
     <form method="GET" class="filter-form">
         <div class="form-group">
@@ -127,45 +145,45 @@
         <div class="form-group">
             <label> Beoordeling </label>
             <details id="rating-dropdown">
-                <summary> Beoordeling</summary>
+                <summary> Beoordeling <span>↓</span></summary>
 
                 <div class="form-group">
 
                     <label>Min beoordeling</label>
 
                     <div class="rating">
-                        <input type="radio" id="min-star5" name="rating_min" value="5" >
+                        <input type="radio" id="min-star5" name="rating_min" value="5">
                         <label for="min-star5">★</label>
 
-                        <input type="radio" id="min-star4" name="rating_min" value="4" >
+                        <input type="radio" id="min-star4" name="rating_min" value="4">
                         <label for="min-star4">★</label>
 
-                        <input type="radio" id="min-star3" name="rating_min" value="3" >
+                        <input type="radio" id="min-star3" name="rating_min" value="3">
                         <label for="min-star3">★</label>
 
-                        <input type="radio" id="min-star2" name="rating_min" value="2" >
+                        <input type="radio" id="min-star2" name="rating_min" value="2">
                         <label for="min-star2">★</label>
 
-                        <input type="radio" id="min-star1" name="rating_min" value="1" >
+                        <input type="radio" id="min-star1" name="rating_min" value="1">
                         <label for="min-star1">★</label>
                     </div>
 
                     <label>Max beoordeling</label>
 
                     <div class="rating">
-                        <input type="radio" id="max-star5" name="rating_max" value="5" >
+                        <input type="radio" id="max-star5" name="rating_max" value="5">
                         <label for="max-star5">★</label>
 
-                        <input type="radio" id="max-star4" name="rating_max" value="4" >
+                        <input type="radio" id="max-star4" name="rating_max" value="4">
                         <label for="max-star4">★</label>
 
-                        <input type="radio" id="max-star3" name="rating_max" value="3" >
+                        <input type="radio" id="max-star3" name="rating_max" value="3">
                         <label for="max-star3">★</label>
 
-                        <input type="radio" id="max-star2" name="rating_max" value="2" >
+                        <input type="radio" id="max-star2" name="rating_max" value="2">
                         <label for="max-star2">★</label>
 
-                        <input type="radio" id="max-star1" name="rating_max" value="1" >
+                        <input type="radio" id="max-star1" name="rating_max" value="1">
                         <label for="max-star1">★</label>
                     </div>
 
@@ -175,6 +193,8 @@
             </details>
 
         </div>
+
+        <a href="games.php" class="button-styling">Reset filters</a>
 
     </form>
 
@@ -190,38 +210,42 @@ if (count($games) > 0) {
 
         <div class="game-content">
             <div class='game-box'>
-                <div>
+                <div class="game-info">
                     <h4><?=$game['release_year']?></h4>
                     <h2><?=$game['name']?></h2>
-                    <p><?=$game['note']?></p>
                 </div>
 
-                <div>
-                    <h3><?= $game['genre']?></h3>
-                    <h3><?= $game['platform']?></h3>
-                    <h3><?php for ($i = 1; $i <= 5; $i++) {
+                <div class="game-info2">
+                    <div class="game-genre-platform">
+                        <h3><?= $game['genre']?></h3>
+                        <h3><?= $game['platform']?></h3>
+                    </div>
+                    <h4><?php for ($i = 1; $i <= 5; $i++) {
                         
                         if ($i <= $game['rating']) {
                         echo'<span class="star-filled">★</span>';
                         
                         } else echo '<span class="star-empty">☆</span>';
                     
-                    } ?> </h3>
+                    } ?> </h4>
                 </div>
             </div>
             <div class='game-box'>
-                <div>
-                    <h3><?= $game['status']?></h3>
-                    <h3><?php if(!empty($game['recommended_by'])) { echo "Aangeraden door: " . $game['recommended_by']; }?>
-                    </h3>
+                <div class="game-details">
+                    <p><?=$game['note']?></p>
+                    <div>
+                        <h3><?= "Status:" . " ". $game['status']?></h3>
+                        <h3><?php if(!empty($game['recommended_by'])) { echo "Aangeraden door: " . $game['recommended_by']; }?>
+                        </h3>
+                    </div>
                 </div>
 
-                <div>
-                    <h4> Verwijderen </h4>
+                <div class="game-actions">
+                    <a class="button-styling" href=""> Verwijderen </a>
 
                     <a class="button-styling" <?= " href='game-edit.php?id=".$game['id']."'>"; ?> Bewerken </a>
 
-                        <h3> Lees meer </h3>
+                        <a class="button-styling" href=""> Lees meer </a>
                 </div>
             </div>
         </div>

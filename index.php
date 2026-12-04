@@ -13,8 +13,10 @@
     <link rel="icon" href="assets/img/favicon.png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&family=Orelega+One&family=Patua+One&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&family=Orelega+One&family=Patua+One&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
@@ -61,7 +63,7 @@
 require_once 'config/conn.php';
 
 // query
-$query = ' SELECT * FROM games ORDER BY rating DESC LIMIT 6 ';
+$query = ' SELECT * FROM games WHERE rating >= 3 ORDER BY rating DESC LIMIT 6 ';
 
 // prepare
 $statement = $conn->prepare($query);
@@ -101,15 +103,15 @@ $games = $statement->fetchAll();
                 } ?></h3>
 
                 <p>
-                
-                <?php if(strlen($game['note']) > 75) { 
+
+                    <?php if(strlen($game['note']) > 75) { 
                 
                     echo substr($game['note'], 0, 75) . '...';
                 
                 } else { 
                     
                     echo $game['note']; } ?>
-                
+
                 </p>
 
                 <a href="#">Lees meer</a>
@@ -180,19 +182,34 @@ $games = $statement->fetchAll();
 
     <section class="status-section">
 
-         <div class="status-card">
+        <div class="status-card">
 
-        <h2>Liam's voortgang</h2>
+            <h2>Liam's voortgang</h2>
 
-        <p>Wishlist: <?=$statusWishlist?></p>
-         <p>In bezit: <?=$statusOwned?> </p>
-         <p>Speelt nu: <?=$statusPlaying?> </p>
-        <p>Uitgespeeld: <?=$statusFinished?></p>
+            <div class="status-row">
+                <h5>Wishlist</h5>
+                <span><?= $statusWishlist ?></span>
+            </div>
 
-    </div>
+            <div class="status-row">
+                <h5>In bezit</h5>
+                <span><?= $statusOwned ?></span>
+            </div>
+
+            <div class="status-row">
+                <h5>Speelt nu</h5>
+                <span><?= $statusPlaying ?></span>
+            </div>
+
+            <div class="status-row">
+                <h5>Uitgespeeld</h5>
+                <span><?= $statusFinished ?></span>
+            </div>
+
+        </div>
 
 
-    <?php 
+        <?php 
 
     // query
     $query = 'SELECT name FROM games ORDER BY created_at DESC Limit 4';
@@ -204,17 +221,21 @@ $games = $statement->fetchAll();
     $recentAdded = $statement->fetchall();
     ?>
 
-    <div class="status-card">
+        <div class="status-card">
 
-        <h2>Recent toegevoegd</h2>
+            <h2>Recent toegevoegd</h2>
 
-        <ul>
-            <?php foreach($recentAdded as $recentAdd) { ?>
-            <li><?= $recentAdd['name'] ?></li>
-            <?php } ?>
-        </ul>
+            <ul class="recent-games">
 
-    </div>
+                <?php foreach($recentAdded as $recentAdd) { ?>
+
+                <li><?= $recentAdd['name'] ?></li>
+
+                <?php } ?>
+
+            </ul>
+
+        </div>
 
     </section>
 

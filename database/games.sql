@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 02, 2026 at 07:52 PM
+-- Generation Time: Dec 04, 2026 at 09:03 AM
 -- Server version: 9.7.1
 -- PHP Version: 8.4.25
 
@@ -46,19 +46,17 @@ CREATE TABLE `games` (
 --
 
 INSERT INTO `games` (`id`, `name`, `image`, `platform`, `genre`, `release_year`, `status`, `rating`, `note`, `recommended_by`, `created_at`) VALUES
-(1, 'Tombraider', 'nnnn', 'PC', 'Adventure', '2013', 'Uitgespeeld', 5, 'Een fantastische avonturengame met een meeslepend verhaal, prachtige omgevingen en een sterke ontwikkeling van Lara Croft als personage.', 'Sophia', '2026-11-24 18:55:08'),
-(2, 'God of war', 'https://static.wikia.nocookie.net/sony-playstation/images/6/62/God_of_War_2018_cover_standard.jpg/revision/latest?cb=20210212104221', 'PC', 'Adventure', '2018', 'Uitgespeeld', 5, 'Gewoon peak', 'Sophia', '2026-11-24 19:35:48'),
-(3, 'Ark survival evolved', 'https://image.api.playstation.com/vulcan/img/rnd/202010/0818/HVUPJTyjOslwxbwCC8edPC45.png', 'PC', 'Action', '2017', 'In bezit', 3, 'Gwn niet echt leuk', 'Sophia', '2026-11-24 19:57:21'),
-(4, 'Sekiro shadows die twice', 'https://woogar.com/wp-content/uploads/2019/06/shadows_die_twice-4816853.jpg', 'Playstation', 'Action', '2019', 'Uitgespeeld', 2, 'echt ass', 'M', '2026-11-25 13:02:32'),
-(5, 'The Last of us', 'https://th.bing.com/th/id/OIP.5c6c7ATPqiZEDuKcQ5uGvgHaD4?w=320&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', 'Playstation', 'Action', '2013', 'Uitgespeeld', 5, 'Het is echt een goed en leuk spel, echt een aanrader', 'danah', '2026-11-25 17:15:55'),
-(7, 'The Last of us', 'https://th.bing.com/th/id/OIP.5c6c7ATPqiZEDuKcQ5uGvgHaD4?w=320&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', 'Playstation', 'Adventure', '2016', 'Wishlist', 1, '', '', '2026-11-25 17:26:20'),
-(8, 'test', 'https://th.bing.com/th/id/OIP.5c6c7ATPqiZEDuKcQ5uGvgHaD4?w=320&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', 'Playstation', 'Adventure', '2007', 'In bezit', 0, 'test', 'test', '2026-11-27 08:33:15'),
-(9, 'test', 'https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/02/god-of-war-sons-of-sparta-trailer-1.jpg?q=49&fit=contain&w=2560&h=1440&dpr=2', 'Playstation', 'Shooter', '1950', 'Speelt nu', 0, 'test', 'test', '2026-11-27 08:47:12'),
-(10, 'test', 'https://static.wikia.nocookie.net/sony-playstation/images/6/62/God_of_War_2018_cover_standard.jpg/revision/latest?cb=20210212104221', 'Playstation', 'RPG', '2013', 'In bezit', 0, 'test', 'test', '2026-11-27 09:05:26'),
-(12, 'test', 'https://static.wikia.nocookie.net/sony-playstation/images/6/62/God_of_War_2018_cover_standard.jpg/revision/latest?cb=20210212104221', 'PC', 'Action', '2005', 'Wishlist', 0, 'test validatie rating', 'test', '2026-11-27 09:28:52'),
-(15, 'test', 'https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/02/god-of-war-sons-of-sparta-trailer-1.jpg?q=49&fit=contain&w=2560&h=1440&dpr=2', 'PC', 'Action', '2010', 'Wishlist', 3, 'rating validatie', '', '2026-11-27 09:51:24'),
-(16, 'test URL validatie', 'https://static0.gamerantimages.com/wordpress/wp-content/uploads/2026/02/god-of-war-sons-of-sparta-trailer-1.jpg?q=49&fit=contain&w=2560&h=1440&dpr=2', 'PC', 'Action', '2005', 'Wishlist', 3, 'test', 'test', '2026-11-27 12:33:00'),
-(18, 'sophia', 'https://tse2.mm.bing.net/th/id/OIP.dNUSMMfKJw-lAAz4sMzETgHaEh?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', 'Playstation', 'RPG', '1999', 'In bezit', 4, '', 'M', '2026-12-01 11:03:42');
+(1, 'Tomb raider', 'https://www.wikiraider.com/images/thumb/b/b7/Tombraider2013cover.jpg/375px-Tombraider2013cover.jpg', 'PC', 'Adventure', '2013', 'Uitgespeeld', 5, 'Heel toffe adventure game. Ik vond vooral het verhaal, de verschillende gebieden en het ontdekken van de tombes leuk. De combat was ook goed en ik zou deze zeker nog een keer spelen.', 'Sophia', '2026-12-03 22:18:28'),
+(2, 'Dying light', 'https://th.bing.com/th/id/R.5bf45fcebfbf5a48eec9077f3762d294?rik=%2fm37FakqRr%2bA%2fg&pid=ImgRaw&r=0', 'PC', 'Horror', '2015', 'Speelt nu', 4, 'Erg leuke zombiegame met veel vrijheid. Vooral het rondrennen door de stad en de combinatie van parkour en combat vind ik vet. In de avond wordt de game een stuk spannender. Ik heb de game nog niet uitgespeeld maar ik geef het voor nu 4 sterren!', 'Jan', '2026-12-03 22:21:31'),
+(3, 'Uncharted 4: A Thief\'s End', 'https://tse3.mm.bing.net/th/id/OIP.WjBDCxxqMJY74l2GJ59zRwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', 'Playstation', 'Adventure', '2016', 'In bezit', 0, 'Heb deze game al gekocht maar moet er nog aan beginnen. Vooral benieuwd naar het verhaal, de verschillende gebieden en de combinatie van klimmen, ontdekken en actie.', 'Bart', '2026-12-03 22:22:44'),
+(4, 'VALORANT', 'https://cdn.gameleap.com/images/articles/art_gFmajVBhdE/feature/0.6x.webp', 'PC', 'Shooter', '2020', 'Speelt nu', 3, 'Redelijk leuke competitive shooter om met vrienden te spelen. Ik vind het vooral leuk dat iedere agent andere abilities heeft, waardoor potjes steeds anders kunnen verlopen.', 'Emma', '2026-12-03 22:24:18'),
+(5, 'The Legend of Zelda: Breath of the Wild', 'https://www.newgamenetwork.com/images/uploads/games/1484432106_zeldabreathofwild.jpg', 'Nintendo switch', 'Adventure', '2017', 'Wishlist', 0, '', '', '2026-12-03 22:26:16'),
+(6, 'Grand Theft Auto VI', 'https://images.macrumors.com/t/npBYtqVsFPoXw14qWLwBeuXlxqU=/1600x/article-new/2026/11/Grand-Theft-Auto-VI-GTA-6.jpg', 'Xbox', 'Action', '2026', 'Wishlist', 0, 'Staat hoog op mijn wishlist. Ik ben vooral benieuwd naar de nieuwe open wereld, het verhaal en wat er allemaal te ontdekken gaat zijn wanneer ik de game kan spelen.', 'Job', '2026-12-03 22:27:36'),
+(7, 'Life is strange', 'https://gaming-cdn.com/images/products/9028/616x353/life-is-strange-remastered-collection-pc-steam-cover.jpg?v=1753275861', 'Playstation', 'Adventure', '2015', 'Uitgespeeld', 5, 'echt een hele goede story game. Ik vond vooral dat je zelf keuzes kunt maken die invloed hebben op hoe het verhaal verdergaat. De sfeer, personages en het terugdraaien van de tijd maken de game heel anders dan andere adventure games.', 'Ariana', '2026-12-03 23:28:46'),
+(9, 'The witcher 3: Wild hunt', 'https://sm.ign.com/t/ign_pt/game/t/the-witche/the-witcher-3_942n.600.jpg', 'Xbox', 'RPG', '2015', 'Wishlist', 0, 'Deze game staat al lang op mijn lijstje. Ik hoor vaak dat het verhaal, de missies en de open wereld erg goed zijn. Vooral de hoeveelheid content en keuzes lijken mij interessant.', '', '2026-12-04 08:32:48'),
+(10, 'Cyberpunk 2077', 'https://images.igdb.com/igdb/image/upload/t_1080p/coaih8.jpg', 'PC', 'RPG', '2015', 'Wishlist', 0, 'Deze game staat al lang op mijn lijstje. Ik hoor vaak dat het verhaal, de missies en de open wereld erg goed zijn. Vooral de hoeveelheid content en keuzes lijken mij interessant.', 'Akram', '2026-12-04 08:34:27'),
+(11, 'Mario Kart 8 Deluxe', 'https://tse2.mm.bing.net/th/id/OIP.jpeErrGDD9K8i50MBoHK6AHaL_?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', 'Nintendo switch', 'Racing', '2017', 'Speelt nu', 4, 'Leuke game om met vrienden en familie te spelen. De races zijn snel en er zijn veel verschillende circuits en personages om uit te kiezen.', '', '2026-12-04 08:36:52'),
+(12, 'forza horizon 5', 'https://image.api.playstation.com/vulcan/ap/rnd/202501/2717/42b3ee6b1b2094212231b0b0a82824f687fc5c4dc9bde31c.png', 'Xbox', 'Racing', '2021', 'Uitgespeeld', 5, 'Een van de mooiste racegames die ik heb gespeeld. Er zijn veel auto\'s beschikbaar en de open wereld maakt het leuk om rond te rijden en uitdagingen te doen.', '', '2026-12-04 08:41:30');
 
 --
 -- Indexes for dumped tables
@@ -79,7 +77,7 @@ ALTER TABLE `games`
 -- AUTO_INCREMENT for table `games`
 --
 ALTER TABLE `games`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
