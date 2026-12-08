@@ -959,12 +959,12 @@ form button:hover {
     margin: 0 auto 20px;
     width: fit-content;
     padding: 10px;
-<<<<<<< Updated upstream
+
     border-radius: var(--radius);
     font-size: var(--size-m);
 
     animation: fade 1s ease 3s forwards;
-=======
+
     text-align: center;
     font-size: 16px;
     margin: 4px 4px;
@@ -974,7 +974,7 @@ form button:hover {
     display: inline-block;
     box-shadow: var(--box-shadow);
     transition: 0.4s ease;
->>>>>>> Stashed changes
+
 }
 
 @keyframes fade {
@@ -1344,6 +1344,90 @@ form button:hover {
 }
 
 }
+
+/* inloggen form */
+
+.login-form {
+    max-width: 550px;
+    margin: 60px auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+    font-family: var(--font-body);
+
+    background-color: var(--secondair-transparant);
+
+    border-radius: var(--radius);
+    border-top: 5px solid var(--primair);
+
+    box-shadow: var(--box-shadow);
+}
+
+.login-form input {
+    margin-bottom: 16px;
+    padding: 12px;
+  
+}
+
+.login-form input[type = 'text'] , .login-form input[type = 'password'] {
+    width: 100%;
+   
+    border: 1px solid rgba(255, 255, 255, 0.279);
+    border-radius: var(--radius);
+
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+
+    font-size: var(--size-s);
+
+    transition: .3s;
+
+}
+
+
+.login-form input[type = 'text']:focus , .login-form input[type = 'password']:focus  {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: var(--box-shadow);
+}
+
+
+.login-form label {
+ margin: 10px 0 6px;
+}
+
+.login-h2 {
+font-family: var(--font-body);
+color: var(--text);
+font-size: 40px;
+margin-bottom: 20px;
+}
+
+.submit-button {
+    display: block;
+
+    width: fit-content;
+    padding: 12px 24px;
+
+    border: none;
+    border-radius: var(--radius);
+
+    background: var(--accent);
+    color: var(--text);
+
+    font-size: var(--size-s);
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .4s;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+}
+    
 
 /* footer */
 
