@@ -959,10 +959,22 @@ form button:hover {
     margin: 0 auto 20px;
     width: fit-content;
     padding: 10px;
+<<<<<<< Updated upstream
     border-radius: var(--radius);
     font-size: var(--size-m);
 
     animation: fade 1s ease 3s forwards;
+=======
+    text-align: center;
+    font-size: 16px;
+    margin: 4px 4px;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: var(--radius);
+    display: inline-block;
+    box-shadow: var(--box-shadow);
+    transition: 0.4s ease;
+>>>>>>> Stashed changes
 }
 
 @keyframes fade {
