@@ -125,6 +125,25 @@ header ul {
     transform: scaleX(1);
 }
 
+.admin-buttons {
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    padding: 0;
+
+    color: var(--tertiare-transparant);
+    font-size: var(--size-s);
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: .4s ease;
+}
+
+.admin-buttons:hover {
+    color: var(--text);
+}
+
 header img {
     width: 150px;
 }
@@ -892,7 +911,7 @@ form button:hover {
 
 }
 
-.form-row {
+.Form-row {
     flex-direction: column;
 }
 
@@ -1240,7 +1259,7 @@ form button:hover {
     font-weight: 700;
 }
 
-.game-details h3:last-child {
+.game-details .recommended {
     width: fit-content;
     padding: 5px 8px;
 
@@ -1261,39 +1280,14 @@ form button:hover {
     gap: 6px;
 }
 
-.game-actions .button-styling {
-    text-decoration: none;
-    transition: .2s ease;
-}
-
-.game-actions .button-styling:first-child {
+.delete-form {
     background: none;
     box-shadow: none;
-    padding: 0;
 
-    color: var(--tertiare-transparant);
-    font-size: var(--size-s);
-}
-
-.game-actions .button-styling:first-child:hover {
-    color: var(--text);
-}
-
-.game-actions .button-styling:nth-child(2) {
-    background: none;
-    box-shadow: none;
-    padding: 0;
-
-    color: var(--tertiare-transparant);
-    font-size: var(--size-s);
-}
-
-.game-actions .button-styling:nth-child(2):hover {
-    color: var(--text);
 }
 
 /* Lees meer */
-.game-actions .button-styling:last-child {
+.game-actions .button-styling {
     margin-top: 8px;
     padding: 10px 18px;
 
@@ -1302,11 +1296,13 @@ form button:hover {
     border-radius: var(--radius);
     font-size: var(--size-s);
     box-shadow: var(--box-shadow);
+
+    text-decoration: none;
+    transition: .4s ease;
 }
 
-.game-actions .button-styling:last-child:hover {
+.game-actions .button-styling:hover {
     background-color: var(--accent-hover);
-
     transform: translateY(-2px);
 }
 
