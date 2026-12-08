@@ -21,7 +21,7 @@
 
     --font-heading: "Coustard", Regular;
     --font-body: "Cantarell", sans-serif;
-
+    --size-xxs: 10px;
     --size-xs: 12px;
     --size-s: 16px;
     --size-m: 20px;
@@ -694,6 +694,7 @@ header img {
 
 .breadcrumb {
     margin: 16px;
+    font-size: var(--size-xxs);
 }
 
 .games-page {
@@ -702,7 +703,6 @@ header img {
     color: var(--text);
     padding: 10px;
     text-align: center;
-    font-size: var(--size-s);
     margin: 4px 4px;
     text-decoration: none;
     border-radius: var(--radius);
