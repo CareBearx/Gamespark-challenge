@@ -1,23 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="../assets/img/favicon.png" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&family=Orelega+One&family=Patua+One&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
-        rel="stylesheet">
-</head>
+<?php require_once '../assets/includes/head.php'; ?>
 
 <body>
     <?php require_once '../assets/includes/header.php'; ?>
@@ -94,10 +78,11 @@
         <a class="create-button" href="game-create.php">+ Game toevoegen</a>
     </div>
 
-    <?php 
-    if (isset($_GET['toegevoegd'])) {
+    <?php
 
-        echo '<p class="confirmation">De game is succesvol toegevoegd!</p>';
+    if (isset($_GET['actie'])) {
+
+        echo '<p class="confirmation">De game is succesvol '. $_GET['actie'].' </p>';
     } ?>
 
     <form method="GET" class="filter-form">
@@ -235,17 +220,26 @@ if (count($games) > 0) {
                     <p><?=$game['note']?></p>
                     <div>
                         <h3><?= "Status:" . " ". $game['status']?></h3>
-                        <h3><?php if(!empty($game['recommended_by'])) { echo "Aangeraden door: " . $game['recommended_by']; }?>
-                        </h3>
+                        <?php if(!empty($game['recommended_by'])) { echo "<h3 class='recommended'>Aangeraden door: " . $game['recommended_by'] . " </h3>"; }?>
+                    
                     </div>
                 </div>
 
                 <div class="game-actions">
-                    <a class="button-styling" href=""> Verwijderen </a>
 
-                    <a class="button-styling" <?= " href='game-edit.php?id=".$game['id']."'>"; ?> Bewerken </a>
+                    <a class="admin-buttons" href="game-edit.php?id=<?= $game['id'] ?>">
+                        Bewerken
+                    </a>
 
-                        <a class="button-styling" href=""> Lees meer </a>
+                    <form class="delete-form" action='../controllers/gameController.php' method='POST'>
+                    
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="id" value="<?= $game['id'] ?>">
+                    <input type="submit" class="admin-buttons" value="verwijderen">
+
+                    </form>
+
+                    <a class="button-styling" href=""> Lees meer </a>
                 </div>
             </div>
         </div>
