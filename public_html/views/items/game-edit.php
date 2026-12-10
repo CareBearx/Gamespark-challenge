@@ -1,10 +1,22 @@
 <!DOCTYPE html>
 <html lang="nl">
 
-<?php require_once '../assets/includes/head.php'; ?>
+<?php
+session_start();
+require_once '../../../config/config.php';
+require_once '../includes/head.php';
+
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php?msg=Log eerst in');
+    exit;
+}
+
+?>
+
+
 
 <body>
-    <?php require_once '../assets/includes/header.php'; ?>
+    <?php require_once '../includes/header.php'; ?>
 
      <div class="breadcrumb">
         <a href="games.php" class="games-page">Games</a>
@@ -14,13 +26,11 @@
     </div>
 
     <?php
-    session_start();
-
     $errors = $_SESSION['errors'] ?? [];
 
     unset($_SESSION['errors']);
 
-    require_once '../config/conn.php';
+    require_once $base_url '/config/conn.php';
 
     $id = $_GET['id'] ?? NULL;
 
@@ -43,7 +53,7 @@
 
     ?>
 
-    <form class="create-form" action="../controllers/gameController.php" method="POST">
+    <form class="create-form" action="<?= $base_url ?>/controllers/gameController.php" method="POST">
 
         <input type="hidden" name="action" value="edit">
         <input type="hidden" name="id" value="<?= $id ?>">
@@ -229,8 +239,8 @@
 
 
 
-    <?php require_once '../assets/includes/footer.php' ?>
-    <script src="../assets/js/script.js"></script>
+    <?php require_once '../includes/footer.php' ?>
+    <script src="<?= $base_url ?>/assets/js/script.js"></script>
 </body>
 
 </html>

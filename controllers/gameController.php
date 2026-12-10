@@ -5,17 +5,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Dit formulier accepteert alleen POST requests');
 }
 
-// echo '<pre>';
-// print_r($_POST);
-// echo '</pre>';
-// exit;
 
 $action = $_POST['action'] ?? '';
 
 if ($action == 'create') {
 
-// Database verbinding
-    require_once '../config/conn.php';
 
 // Formulier gegevens ophalen en in variabelen zetten
     $name = strtolower(trim($_POST['name'] ?? ''));
@@ -32,17 +26,22 @@ if ($action == 'create') {
     ];
 
 
+    $genres = implode(', ', $_POST['genres'] ?? []);
 
-    $genre = $_POST['genre'] ?? '';
-
-    $allowed_genre = [
-        'Action',
-        'Adventure',
-        'RPG',
-        'Shooter',
-        'Horror',
-        'Racing'
-    ];
+   $allowed_genre = [
+    'Action',
+    'Adventure',
+    'RPG',
+    'FPS',
+    'Open World',
+    'Survival',
+    'Horror',
+    'Strategy',
+    'Sports',
+    'Racing',
+    'Fighting',
+    'Puzzle'
+];
 
     $releaseYear = $_POST['release_year'] ?? '';
 
@@ -71,22 +70,10 @@ if ($action == 'create') {
         '5'
     ];
 
-// dubbele game voorkomen
-$query = 'SELECT * FROM games WHERE name = :name AND release_year = :release_year';
-
-$statement = $conn->prepare($query);
-
-$statement->execute([
-
-    ':release_year' => $releaseYear,
-    ':name' => $name
-]);
-
-$dubbleGames = $statement->fetchall();
-
-
 // Valideren 
     session_start();
+
+    require_once '../models/gameModel.php';
 
     $errors = [];
     if($dubbleGames) {
@@ -114,11 +101,16 @@ $dubbleGames = $statement->fetchall();
         $errors['rating'] = '*Kies een geldige rating';
     }
 
-    if(!in_array($genre, $allowed_genre, true)) {
-        $errors['genre'] = '*Kies een geldige genre';
-    }
 
-      if(!in_array($status, $allowed_status, true)) {
+    foreach($genres as $genre) {
+
+        if(!in_array($genre, $allowed_genre, true)) {
+            $errors['genre'] = '*Kies een geldige genre';
+        }
+    }
+    
+    if(!in_array($status, $allowed_status, true)) {
+
         $errors['status'] = '*Kies een geldige status';
     }
 
@@ -131,46 +123,22 @@ $dubbleGames = $statement->fetchall();
     $_SESSION['errors'] = $errors;
     $_SESSION['old'] = $_POST;
 
-    header('Location: ../public_html/game-create.php');
+    header('Location: ../public_html/views/items/game-create.php');
     exit;
 
     }
 
 
-    $query = '
-    INSERT INTO games 
-    (name, image, platform, genre, release_year, status, note, recommended_by, rating) 
+    require_once '../models/gameModel.php';
 
-    VALUES 
-    (:name, :image, :platform, :genre, :release_year, :status, :note, :recommended_by, :rating)
-    ';
-
-    $statement = $conn->prepare($query);
-
-    $statement->execute([
-
-    ':name' => $name,
-    ':image' => $image,
-    ':platform' => $platform,
-    ':genre' => $genre,
-    ':release_year' => $releaseYear,
-    'status' => $status,
-    ':note' => $note,
-    ':recommended_by' => $recommended,
-    ':rating' => $rating
-
-    ]);
-
-    header('location: ../public_html/games.php?actie=toegevoegd');
+    header('location: ../public_html/views/items/games.php?actie=toegevoegd');
     exit;
     
 }
 
 
 if($action == 'edit') {
-
-// Database verbinding
-    require_once '../config/conn.php';
+    
 
 // Formulier gegevens ophalen en in variabelen zetten
   
@@ -293,39 +261,14 @@ $id = filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
     $_SESSION['errors'] = $errors;
     $_SESSION['old'] = $_POST;
 
-   header('Location: ../public_html/game-edit.php?id=' . $id);
+   header('Location: ../public_html/views/items/game-edit.php?id=' . $id);
     exit;
 
     }
 
+    require_once '../models/gameModel.php';
 
-    $query = '
-    UPDATE games SET 
-    name = :name, image = :image, platform = :platform, genre = :genre, release_year = :release_year, 
-    status = :status, note = :note, recommended_by = :recommended_by, rating = :rating 
-
-    WHERE
-    id = :id
-    ';
-
-    $statement = $conn->prepare($query);
-
-    $statement->execute([
-
-    ':name' => $name,
-    ':image' => $image,
-    ':platform' => $platform,
-    ':genre' => $genre,
-    ':release_year' => $releaseYear,
-    'status' => $status,
-    ':note' => $note,
-    ':recommended_by' => $recommended,
-    ':rating' => $rating,
-    ':id' => $id
-
-    ]);
-
-    header('location: ../public_html/games.php?actie=bijgewerkt');
+    header('location: ../public_html/views/items/games.php?actie=bijgewerkt');
     exit;
 
 
@@ -340,19 +283,12 @@ if ($id === false || $id <= 0) {
     exit('Ongeldig ID');
 }
 
-require_once '../config/conn.php';
+require_once '../models/gameModel.php';
 
-$query = ' DELETE FROM games WHERE id = :id '; 
-
-$statement = $conn->prepare($query);
-$statement->execute([
-
-':id' => $id
-]);
-
-header('location: ../public_html/games.php?actie=verwijderd');
+header('location: ../public_html/views/items/games.php?actie=verwijderd');
 exit;
 
 }
+
 
 ?>

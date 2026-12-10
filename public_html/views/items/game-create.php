@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <html lang="nl">
 
-<?php require_once '../assets/includes/head.php'; ?>
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php?msg=Log eerst in');
+    exit;
+}
+
+require_once '../../../config/config.php';
+require_once '../includes/head.php'; 
+?>
 
 <body>
-    <?php require_once '../assets/includes/header.php'; ?>
+    <?php require_once '../includes/header.php'; ?>
     <div class="breadcrumb">
         <a href="games.php" class="games-page">Games</a>
         <span>
@@ -13,17 +23,14 @@
     </div>
 
     <?php
-    session_start();
-
     $errors = $_SESSION['errors'] ?? [];
     $old = $_SESSION['old'] ?? '';
 
     unset($_SESSION['errors']);
     unset($_SESSION['old']);
-
     ?>
 
-    <form class="create-form" action="../controllers/gameController.php" method="POST">
+    <form class="create-form" action="<?= $base_url ?>/controllers/gameController.php" method="POST">
 
         <input type="hidden" name="action" value="create">
 
@@ -73,29 +80,42 @@
                 <select id="platform" name="platform" value="<?= htmlspecialchars($old['platform'] ?? '') ?>">
                     <option value="">Kies een platform</option>
                     <option value="PC" <?php if(($old['platform'] ?? '') == 'PC') {echo 'selected';} ?>>PC</option>
-                    <option value="Playstation" <?php if(($old['platform'] ?? '') == 'Playstation') {echo 'selected';} ?>>PlayStation</option>
-                    <option value="Xbox" <?php if(($old['platform'] ?? '') == 'Xbox') {echo 'selected';} ?>>Xbox</option>
-                    <option value="Nintendo switch" <?php if(($old['platform'] ?? '') == 'Nintendo switch') {echo 'selected';} ?>>Nintendo Switch</option>
+                    <option value="Playstation"
+                        <?php if(($old['platform'] ?? '') == 'Playstation') {echo 'selected';} ?>>PlayStation</option>
+                    <option value="Xbox" <?php if(($old['platform'] ?? '') == 'Xbox') {echo 'selected';} ?>>Xbox
+                    </option>
+                    <option value="Nintendo switch"
+                        <?php if(($old['platform'] ?? '') == 'Nintendo switch') {echo 'selected';} ?>>Nintendo Switch
+                    </option>
                 </select>
             </div>
 
             <div class="form-group">
                 <div class="label-container">
-                    <label for="genre">Genre</label>
-                    <?php if (isset($errors['genre'])) { ?>
-                    <p class="error"><?= $errors['genre'] ?></p>
-                    <?php } ?>
+                    <label>Genre</label>
+                   
                 </div>
 
-                <select id="genre" name="genre" value="<?= htmlspecialchars($old['genre'] ?? '') ?>">
-                    <option value="">Kies een genre</option>
-                    <option value="Action" <?php if(($old['genre'] ?? '') == 'Action') {echo 'selected';}?> >Action</option>
-                    <option value="Adventure" <?php if(($old['genre'] ?? '') == 'Adventure') {echo 'selected';}?>>Adventure</option>
-                    <option value="RPG" <?php if(($old['genre'] ?? '') == 'RPG') {echo 'selected';}?>>RPG</option>
-                    <option value="Shooter" <?php if(($old['genre'] ?? '') == 'Shooter') {echo 'selected';}?>>Shooter</option>
-                    <option value="Horror" <?php if(($old['genre'] ?? '') == 'Horror') {echo 'selected';}?>>Horror</option>
-                    <option value="Racing" <?php if(($old['genre'] ?? '') == 'Racing') {echo 'selected';}?>>Racing</option>
-                </select>
+                <details>
+                    <summary> Kies een genre </summary>
+
+                        <label><input type="checkbox" name="genres[]" value="Action"> Action</label>
+                        <label><input type="checkbox" name="genres[]" value="Adventure"> Adventure</label>
+                        <label><input type="checkbox" name="genres[]" value="RPG"> RPG</label>
+                        <label><input type="checkbox" name="genres[]" value="FPS"> FPS</label>
+            
+                        <label><input type="checkbox" name="genres[]" value="Open World"> Open World</label>
+                        <label><input type="checkbox" name="genres[]" value="Survival"> Survival</label>
+                        <label><input type="checkbox" name="genres[]" value="Horror"> Horror</label>
+                        <label><input type="checkbox" name="genres[]" value="Strategy"> Strategy</label>
+            
+                        <label><input type="checkbox" name="genres[]" value="Sports"> Sports</label>
+                        <label><input type="checkbox" name="genres[]" value="Racing"> Racing</label>
+                        <label><input type="checkbox" name="genres[]" value="Fighting"> Fighting</label>
+    
+                        <label><input type="checkbox" name="genres[]" value="Puzzle"> Puzzle</label>
+
+                </details>
             </div>
 
         </div>
@@ -110,7 +130,8 @@
                     <?php } ?>
                 </div>
 
-                <input type="number" id="release_year" name="release_year" value="<?= htmlspecialchars($old['release_year'] ?? '') ?>">
+                <input type="number" id="release_year" name="release_year"
+                    value="<?= htmlspecialchars($old['release_year'] ?? '') ?>">
             </div>
 
             <div class="form-group">
@@ -123,10 +144,14 @@
 
                 <select id="status" name="status">
                     <option value="">Kies een status</option>
-                    <option value="Wishlist" <?php if (($old['status'] ?? '') == 'Wishlist') { echo 'selected';} ?> >Wishlist</option>
-                    <option value="In bezit" <?php if (($old['status'] ?? '') == 'In bezit') { echo 'selected';} ?>>In bezit</option>
-                    <option value="Speelt nu" <?php if (($old['status'] ?? '') == 'Speelt nu') { echo 'selected';} ?>>Speelt nu</option>
-                    <option value="Uitgespeeld" <?php if (($old['status'] ?? '') == 'Uitgespeeld') { echo 'selected';} ?>>Uitgespeeld</option>
+                    <option value="Wishlist" <?php if (($old['status'] ?? '') == 'Wishlist') { echo 'selected';} ?>>
+                        Wishlist</option>
+                    <option value="In bezit" <?php if (($old['status'] ?? '') == 'In bezit') { echo 'selected';} ?>>In
+                        bezit</option>
+                    <option value="Speelt nu" <?php if (($old['status'] ?? '') == 'Speelt nu') { echo 'selected';} ?>>
+                        Speelt nu</option>
+                    <option value="Uitgespeeld"
+                        <?php if (($old['status'] ?? '') == 'Uitgespeeld') { echo 'selected';} ?>>Uitgespeeld</option>
                 </select>
             </div>
 
@@ -151,12 +176,13 @@
                     Aangeraden door <span class="optional">Optioneel</span>
                 </label>
 
-                <input type="text" id="recommended_by" name="recommended_by" value="<?= htmlspecialchars($old['recommended_by'] ?? '') ?>">
+                <input type="text" id="recommended_by" name="recommended_by"
+                    value="<?= htmlspecialchars($old['recommended_by'] ?? '') ?>">
 
                 <div class="rating-container">
 
-                        <label>Rating</label>
-                    
+                    <label>Rating</label>
+
                     <div class="rating">
                         <input type="radio" id="star5" name="rating" value="5">
                         <label for="star5">★</label>
@@ -175,8 +201,8 @@
                     </div>
 
                     <?php if (isset($errors['rating'])) { ?>
-                        <p class="error"><?= $errors['rating'] ?></p>
-                        <?php } ?>
+                    <p class="error"><?= $errors['rating'] ?></p>
+                    <?php } ?>
 
 
                 </div>
@@ -189,8 +215,8 @@
 
     </form>
 
-    <?php require_once '../assets/includes/footer.php' ?>
-    <script src="../assets/js/script.js"></script>
+    <?php require_once '../includes/footer.php' ?>
+    <script src="<?= $base_url ?>/assets/js/script.js"></script>
 
 </body>
 

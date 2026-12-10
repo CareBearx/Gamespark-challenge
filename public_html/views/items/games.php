@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="nl">
 
-<?php require_once '../assets/includes/head.php'; ?>
+<?php
+session_start();
+require_once '../../../config/config.php';
+require_once '../includes/head.php'; ?>
 
 <body>
-    <?php require_once '../assets/includes/header.php'; ?>
+    <?php require_once '../includes/header.php'; ?>
 
 
 
@@ -19,7 +22,7 @@
     $params = [];
 
         // verbinding
-    require_once '../config/conn.php';
+    require_once '../../../config/conn.php';
     
     // query
     $query = "SELECT * FROM games WHERE 1=1";
@@ -75,7 +78,11 @@
 
     <div class="games-title-row">
         <h2 class="page-title"> GAMES </h2>
+
+        <?php if(isset($_SESSION['user_id'])) { ?>
         <a class="create-button" href="game-create.php">+ Game toevoegen</a>
+        <?php } ?>
+
     </div>
 
     <?php
@@ -103,7 +110,7 @@
         <div class="form-group">
             <label for="genre">Genre</label>
 
-            <select name="genre" id="genre" onchange="this.form.submit()">
+            <select name="genre" id="genre">
                 <option value="">Kies een genre</option>
                 <option value="Action" <?php if($genre === 'Action') {echo'selected';} ?>>Action</option>
                 <option value="Adventure" <?php if($genre === 'Adventure') {echo'selected';} ?>>Adventure</option>
@@ -191,7 +198,7 @@ if (count($games) > 0) {
     foreach ($games as $game) { ?>
 
     <div class='game-container'>
-        <img class="game-image" src="<?= $game['image']; ?>" onerror="this.src='../assets/img/Placeholder.png'">
+        <img class="game-image" src="<?= $game['image']; ?>" onerror="this.src='<?= $base_url ?>/assets/img/Placeholder.png'">
 
         <div class="game-content">
             <div class='game-box'>
@@ -227,11 +234,13 @@ if (count($games) > 0) {
 
                 <div class="game-actions">
 
+                <?php if(isset($_SESSION['user_id'])) { ?>
+
                     <a class="admin-buttons" href="game-edit.php?id=<?= $game['id'] ?>">
                         Bewerken
                     </a>
 
-                    <form class="delete-form" action='../controllers/gameController.php' method='POST'>
+                    <form class="delete-form" action="<?= $base_url ?>/controllers/gameController.php" method='POST'>
                     
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" value="<?= $game['id'] ?>">
@@ -239,7 +248,10 @@ if (count($games) > 0) {
 
                     </form>
 
+                     <?php } ?>
+
                     <a class="button-styling" href=""> Lees meer </a>
+
                 </div>
             </div>
         </div>
@@ -250,12 +262,13 @@ if (count($games) > 0) {
     }
 
 } else {
+
     echo "<div class='game-container'><h2>Er zijn nog geen games toegevoegd</h2></div>";
 }
 
 ?>
 
-
+    <?php require_once '../includes/footer.php' ?>
     <script src="../assets/js/script.js"></script>
 </body>
 

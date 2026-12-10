@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="nl">
 
-<?php require_once 'assets/includes/head.php'; ?>
+<?php 
+session_start();
+require_once 'config/config.php';
+require_once 'public_html/views/includes/head.php'; ?>
 
 <body>
-    <?php require_once 'assets/includes/header.php'; ?>
+    <?php require_once 'public_html/views/includes/header.php'; ?>
     <section class="hero-section">
         <div class="hero-text">
             <h1> GAMESPARK </h1>
@@ -224,7 +227,7 @@ $games = $statement->fetchAll();
     </section>
 
 
-    <?php require_once 'assets/includes/footer.php'; ?>
+    <?php require_once 'public_html/views/includes/footer.php'; ?>
     <script src="assets/js/script.js"></script>
 
 </body>
