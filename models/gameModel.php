@@ -42,7 +42,6 @@ $statement->execute([
 ]);
 
 }
-
 }
 
 if ($action == 'edit') {

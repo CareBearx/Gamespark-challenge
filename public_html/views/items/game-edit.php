@@ -30,7 +30,7 @@ if (!isset($_SESSION['user_id'])) {
 
     unset($_SESSION['errors']);
 
-    require_once $base_url '/config/conn.php';
+    require_once '../../../config/conn.php';
 
     $id = $_GET['id'] ?? NULL;
 
