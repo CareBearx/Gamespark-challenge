@@ -291,4 +291,112 @@ exit;
 }
 
 
+
+
+if($action == 'wishlist') {
+
+
+
+// Formulier gegevens ophalen en in variabelen zetten
+    $name = strtolower(trim($_POST['name'] ?? ''));
+    $image = trim($_POST['image'] ?? '');
+    
+
+    $platform = $_POST['platform'] ?? '';
+
+    $allowed_platform = [
+        'PC',
+        'Playstation',
+        'Xbox',
+        'Nintendo switch'
+    ];
+
+
+    $genres = implode(', ', $_POST['genres'] ?? []);
+
+
+    $releaseYear = $_POST['release_year'] ?? '';
+
+
+    $status = $_POST['status'] ?? '';
+
+    $allowed_status = [
+        'Wishlist',
+        'In bezit',
+        'Speelt nu',
+        'Uitgespeeld'
+    ];
+
+    $note = trim($_POST['note'] ?? '' );
+
+    $recommended = trim($_POST['recommended_by'] ?? '');
+
+    $rating = $_POST['rating'] ?? 0;
+
+// Valideren 
+    // session_start();
+
+// //     $errors = [];
+// //     if($dubbleGames) {
+// //     $errors['duplicate'] = '* Deze game met dit releasejaar bestaat al';
+// // }
+
+// //     if (empty($name)) {
+// //     $errors['name'] = '*Game naam is verplicht';
+// // }
+
+// //     if (!filter_var($image, FILTER_VALIDATE_URL, true)) {
+
+// //         $errors['image'] = '*Gebruik een geldige afbeelding URL';
+// //     }
+
+// //     if (!in_array($platform, $allowed_platform, true)) {
+// //         $errors['platform'] = '*Kies een geldige platform';
+// //     }
+
+// //     if(empty($releaseYear) || !is_numeric($_POST['release_year']) || $_POST['release_year'] >= 2030 || $_POST['release_year'] <= 1980) {
+// //         $errors['release_year'] = '*Kies een geldig jaartal';
+// //     } 
+
+// //     if(!in_array($rating, $allowed_ratings, true)) {
+// //         $errors['rating'] = '*Kies een geldige rating';
+// //     }
+
+
+// //     foreach($genres as $genre) {
+
+// //         if(!in_array($genre, $allowed_genre, true)) {
+// //             $errors['genre'] = '*Kies een geldige genre';
+// //         }
+// //     }
+    
+// //     if(!in_array($status, $allowed_status, true)) {
+
+// //         $errors['status'] = '*Kies een geldige status';
+// //     }
+
+// //     if(strlen($note) > 280) {
+// //         $errors['note'] = '*De notitie mag maximaal 280 tekens bevatten';
+// //     }
+
+
+// //     if (!empty($errors)) {
+// //     $_SESSION['errors'] = $errors;
+// //     $_SESSION['old'] = $_POST;
+
+//     header('Location: ../public_html/views/items/game-create.php');
+//     exit;
+
+    // }
+
+
+    require_once '../models/gameModel.php';
+
+    header('location: ../public_html/views/items/games.php?actie=toegevoegd');
+    exit;
+    
+}
+
+
+
 ?>

@@ -42,4 +42,23 @@ if (hamburger && navMenu) {
 console.log('Javascript geladen');
 
 
-// log in
+// wishlist modal
+var wishlist-modal = document.getElementById("wishlist-modal");
+
+var wishlist-button = document.getElementById("wishlist-button");
+
+var span = document.getElementsByClassName("close")[0];
+
+wishlist-button.onclick = function() {
+    modal.style.display = "block";
+}
+
+span.onclick = function() {
+    modal.style.display = "none";
+}
+
+window.onclick = function(event) {
+if (event.target == modal) {
+    modal.style.display = "none";
+    }
+}

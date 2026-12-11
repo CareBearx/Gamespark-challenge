@@ -939,7 +939,7 @@ form button:hover {
     padding: 15px;
     text-align: center;
     font-size: var(--size-s);
-    margin: 4px 4px;
+    margin: 15px 4px;
     cursor: pointer;
     border-radius: var(--radius);
     display: inline-block;
@@ -975,6 +975,47 @@ form button:hover {
     box-shadow: var(--box-shadow);
     transition: 0.4s ease;
 
+}
+
+.wishlist-button {
+    border: none;
+    background-color: var(--tertiare);
+
+}
+
+.wishlist-button i {
+    background-color: var(--accent);
+    border: none;
+    color: var(--text);
+    padding: 15px;
+    float: right;
+    font-size: var(--size-s);
+    margin: 4px 4px;
+    cursor: pointer;
+    border-radius: var(--radius);
+
+
+    text-decoration: none;
+    box-shadow: var(--box-shadow);
+    transition: 0.4s ease;
+}
+
+.title-row-buttons {
+    display: flex;
+    flex-direction: column;
+}
+
+.wishlist-button i:hover {
+    background-color: var(--accent-hover);
+}
+
+.whitelist-modal {
+    display: none;
+    z-index: 1;
+    padding-top: 100px;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
 }
 
 @keyframes fade {
