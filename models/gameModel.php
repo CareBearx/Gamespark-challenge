@@ -86,4 +86,33 @@ $statement->execute([
 ]);
 
 }
+
+
+if($action == 'wishlist') {
+// dubbele game voorkomen;
+
+$query = '
+INSERT INTO games 
+(name, image, platform, genre, release_year, status, note, recommended_by, rating) 
+
+VALUES 
+(:name, :image, :platform, :genre, :release_year, :status, :note, :recommended_by, :rating)';
+
+$statement = $conn->prepare($query);
+
+$statement->execute([
+
+    ':name' => $name,
+    ':image' => $image,
+    ':platform' => $platform,
+    ':genre' => $genres,
+    ':release_year' => $releaseYear,
+    'status' => $status,
+    ':note' => $note,
+    ':recommended_by' => $recommended,
+    ':rating' => $rating
+
+]);
+
+}
 ?>

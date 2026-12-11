@@ -42,23 +42,33 @@ if (hamburger && navMenu) {
 console.log('Javascript geladen');
 
 
+
+
 // wishlist modal
-var wishlist-modal = document.getElementById("wishlist-modal");
+const wishlistModal = document.querySelector(".wishlist-modal");
 
-var wishlist-button = document.getElementById("wishlist-button");
+const wishlistButton = document.querySelector(".wishlist-button");
 
-var span = document.getElementsByClassName("close")[0];
+const wishlistClose = document.querySelector(".wishlist-close");
 
-wishlist-button.onclick = function() {
-    modal.style.display = "block";
-}
 
-span.onclick = function() {
-    modal.style.display = "none";
-}
+wishlistButton.addEventListener('click', () => {
+    wishlistModal.style.display = "block";
+    console.log('clicked');
+});
 
-window.onclick = function(event) {
-if (event.target == modal) {
-    modal.style.display = "none";
-    }
-}
+wishlistClose.addEventListener('click' , () => {
+    wishlistModal.style.display = "none";
+});
+
+
+
+wishlistModal.addEventListener('click' , (e) => {
+
+if (e.target === wishlistModal) {
+
+    wishlistModal.style.display = "none"; }
+    
+});
+
+console.log('javascript loaded');

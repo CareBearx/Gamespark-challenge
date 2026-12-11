@@ -977,6 +977,7 @@ form button:hover {
 
 }
 
+
 .wishlist-button {
     border: none;
     background-color: var(--tertiare);
@@ -987,35 +988,29 @@ form button:hover {
     background-color: var(--accent);
     border: none;
     color: var(--text);
-    padding: 15px;
+    padding: 12px;
     float: right;
     font-size: var(--size-s);
     margin: 4px 4px;
     cursor: pointer;
     border-radius: var(--radius);
-
+    width: 60px;
+    font-size: var(--size-xl);
 
     text-decoration: none;
     box-shadow: var(--box-shadow);
     transition: 0.4s ease;
-}
 
-.title-row-buttons {
-    display: flex;
-    flex-direction: column;
 }
 
 .wishlist-button i:hover {
     background-color: var(--accent-hover);
 }
 
-.whitelist-modal {
-    display: none;
-    z-index: 1;
-    padding-top: 100px;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
+
+.title-row-buttons {
+    display: flex;
+    flex-direction: column;
 }
 
 @keyframes fade {
@@ -1026,6 +1021,77 @@ form button:hover {
     to {
         opacity: 0;
     }
+
+}
+
+.wishlist-modal {
+    display: none; 
+
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+
+    z-index: 9999;
+
+
+    background: #3c3c3c5f;
+    backdrop-filter: blur(20px);
+
+}
+
+.modal-content {
+
+  border: 1px var(--accent) solid;
+  position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    padding: 40px;
+    width: 600px;
+    height: 500px;
+
+    font-family: var(--font-body);
+    color: var(--text);
+
+    background-color: var(--secondair);
+
+    border-radius: var(--radius);
+    border-top: 5px solid var(--primair);
+
+    box-shadow: var(--box-shadow);
+   
+}
+
+.modal-content input, .modal-content select {
+    margin-bottom: 10px;
+ }
+
+.modal-top {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+.wishlist-close {
+
+    background-color: var(--accent);
+    border: none;
+    color: var(--text);
+    padding: 5px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    width: 50px;
+    font-size: 20px;
+
+}
+
+.wishlist-submit {
+    float: right;
+    margin-top: 30px;
 
 }
 

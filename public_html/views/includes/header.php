@@ -4,7 +4,7 @@ $page = basename($_SERVER['PHP_SELF']);
 
 <header>
     <div class="header-box">
-        <img src="<?= $base_url ?>/assets/img/logo.png" alt="Kamado logo" class="logo">
+        <img src="<?= $base_url ?>/assets/img/logo.png" class="logo">
         <h1 class="header-title">GAMESPARK</h1>
     </div>
 
